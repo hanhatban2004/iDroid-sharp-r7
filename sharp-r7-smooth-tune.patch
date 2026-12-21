@@ -1,3 +1,114 @@
+diff --git a/app/res/values-ar/phone_display.xml b/app/res/values-ar/phone_display.xml
+index 144610e..4b081b3 100644
+--- a/app/res/values-ar/phone_display.xml
++++ b/app/res/values-ar/phone_display.xml
+@@ -9,6 +9,6 @@
+     <string name="phone_pixel_perfect_detail">يوسّط شاشة iPhone بنسبة 1:1 مع أشرطة سوداء عندما تتسع لها. ويصغّرها لتناسب النوافذ الأصغر.</string>
+     <string name="phone_points">العرض %1$d نقطة · عدد نقاط أقل يكبّر الواجهة</string>
+     <string name="phone_points_native">العرض %1$d نقطة · يطابق دقة هذه الشاشة عند 3×</string>
+-    <string name="phone_next_boot">حُفظ. أوقف iDroid إجباريًا من إعدادات تطبيقات Android وأعد فتحه للتطبيق. القيمة الافتراضية 390 نقطة عند 3×.</string>
++    <string name="phone_next_boot">حُفظ. أوقف iDroid إجباريًا من إعدادات تطبيقات Android وأعد فتحه للتطبيق. القيمة الافتراضية 360 نقطة عند 2×.</string>
+     <string name="phone_quality_auto">تلقائي · 2× مع توفير شحن البطارية في Android عند الإقلاع، وإلا 3×</string>
+ </resources>
+diff --git a/app/res/values-b+zh+Hant/phone_display.xml b/app/res/values-b+zh+Hant/phone_display.xml
+index daef535..ed9268e 100644
+--- a/app/res/values-b+zh+Hant/phone_display.xml
++++ b/app/res/values-b+zh+Hant/phone_display.xml
+@@ -9,7 +9,7 @@
+     <string name="phone_pixel_perfect_detail">視窗夠大時，iPhone 畫面會以 1:1 比例置中顯示，周圍留黑邊。視窗較小時，畫面會縮小以符合視窗大小。</string>
+     <string name="phone_points">寬 %1$d 點 · 點數越少，介面越大</string>
+     <string name="phone_points_native">寬 %1$d 點 · 以 3× 渲染時符合此螢幕的解析度</string>
+-    <string name="phone_next_boot">已儲存。在安卓應用設定中強行停止 iDroid，再重新開啟即可生效。預設寬度為 390 點，倍率為 3×。</string>
++    <string name="phone_next_boot">已儲存。在安卓應用設定中強行停止 iDroid，再重新開啟即可生效。預設寬度為 360 點，倍率為 2×。</string>
+     <string name="phone_quality_auto">自動 · 啟動時安卓處於省電模式用 2×，否則用 3×</string>
+     <string name="settings_dynamic_island">動態島</string>
+     <string name="settings_dynamic_island_off">關閉</string>
+diff --git a/app/res/values-es/phone_display.xml b/app/res/values-es/phone_display.xml
+index ab55313..cbf821b 100644
+--- a/app/res/values-es/phone_display.xml
++++ b/app/res/values-es/phone_display.xml
+@@ -9,6 +9,6 @@
+     <string name="phone_pixel_perfect_detail">Centra la pantalla del iPhone a 1:1 con barras negras cuando cabe. En ventanas más pequeñas, la reduce para que quepa.</string>
+     <string name="phone_points">%1$d pt de ancho · con menos puntos, la interfaz se ve más grande</string>
+     <string name="phone_points_native">%1$d pt de ancho · coincide con la resolución de esta pantalla a 3×</string>
+-    <string name="phone_next_boot">Guardado. Para aplicarlo, fuerza la detención de iDroid en los ajustes de apps de Android y vuelve a abrirlo. El valor predeterminado es 390 pt a 3×.</string>
++    <string name="phone_next_boot">Guardado. Para aplicarlo, fuerza la detención de iDroid en los ajustes de apps de Android y vuelve a abrirlo. El valor predeterminado es 360 pt a 2×.</string>
+     <string name="phone_quality_auto">Automática · 2× si el ahorro de batería de Android está activado al arrancar; si no, 3×</string>
+ </resources>
+diff --git a/app/res/values-in/phone_display.xml b/app/res/values-in/phone_display.xml
+index 6515026..d5cc832 100644
+--- a/app/res/values-in/phone_display.xml
++++ b/app/res/values-in/phone_display.xml
+@@ -9,6 +9,6 @@
+     <string name="phone_pixel_perfect_detail">Memosisikan layar iPhone di tengah dengan skala 1:1 dan bilah hitam jika muat. Memperkecilnya agar pas di jendela yang lebih kecil.</string>
+     <string name="phone_points">Lebar %1$d pt · makin kecil angkanya, makin besar antarmuka</string>
+     <string name="phone_points_native">Lebar %1$d pt · sesuai resolusi layar ini pada 3×</string>
+-    <string name="phone_next_boot">Disimpan. Paksa berhenti iDroid di Pengaturan aplikasi Android lalu buka lagi untuk menerapkannya. Bawaannya 390 pt pada 3×.</string>
++    <string name="phone_next_boot">Disimpan. Paksa berhenti iDroid di Pengaturan aplikasi Android lalu buka lagi untuk menerapkannya. Bawaannya 360 pt pada 2×.</string>
+     <string name="phone_quality_auto">Otomatis · 2× jika Penghemat Baterai Android aktif saat mulai, jika tidak 3×</string>
+ </resources>
+diff --git a/app/res/values-ja/phone_display.xml b/app/res/values-ja/phone_display.xml
+index 87fdf20..cc55bb9 100644
+--- a/app/res/values-ja/phone_display.xml
++++ b/app/res/values-ja/phone_display.xml
+@@ -9,6 +9,6 @@
+     <string name="phone_pixel_perfect_detail">ウィンドウに収まる場合は iPhone の画面を等倍で中央に表示し、余白を黒くします。収まらない場合はウィンドウに合わせて縮小します。</string>
+     <string name="phone_points">幅 %1$d pt · 値が小さいほど表示が大きくなります</string>
+     <string name="phone_points_native">幅 %1$d pt · 3× でこの画面の解像度と一致</string>
+-    <string name="phone_next_boot">保存しました。適用するには Android のアプリ設定から iDroid を強制停止して開き直してください。デフォルトは 390 pt・3× です。</string>
++    <string name="phone_next_boot">保存しました。適用するには Android のアプリ設定から iDroid を強制停止して開き直してください。デフォルトは 360 pt・2× です。</string>
+     <string name="phone_quality_auto">自動 · 起動時に Android のバッテリーセーバーがオンなら 2×、それ以外は 3×</string>
+ </resources>
+diff --git a/app/res/values-ko/phone_display.xml b/app/res/values-ko/phone_display.xml
+index 06f5bca..780e308 100644
+--- a/app/res/values-ko/phone_display.xml
++++ b/app/res/values-ko/phone_display.xml
+@@ -7,7 +7,7 @@
+     <string name="phone_quality">렌더링 품질</string>
+     <string name="phone_points">너비 %1$d pt · 포인트가 적을수록 인터페이스가 커집니다</string>
+     <string name="phone_points_native">너비 %1$d pt · 3×에서 이 화면의 해상도와 같습니다</string>
+-    <string name="phone_next_boot">저장됨. Android 앱 설정에서 iDroid를 강제 종료한 뒤 다시 열면 적용됩니다. 기본값은 3×에서 390 pt입니다.</string>
++    <string name="phone_next_boot">저장됨. Android 앱 설정에서 iDroid를 강제 종료한 뒤 다시 열면 적용됩니다. 기본값은 2×에서 360 pt입니다.</string>
+     <string name="phone_quality_auto">자동 · 부팅 시 Android 배터리 절약 모드이면 2×, 아니면 3×</string>
+     <string name="phone_quality_no_clock">상태 표시줄에 시계 없음</string>
+     <string name="phone_pixel_perfect">픽셀 퍼펙트 디스플레이</string>
+diff --git a/app/res/values-ru/phone_display.xml b/app/res/values-ru/phone_display.xml
+index 2b32aa8..fd4a296 100644
+--- a/app/res/values-ru/phone_display.xml
++++ b/app/res/values-ru/phone_display.xml
+@@ -10,6 +10,6 @@
+     <string name="phone_pixel_perfect_detail">Центрирует экран iPhone 1:1 с чёрными полосами, когда помещается. Масштабирует вниз для меньших окон.</string>
+     <string name="phone_points">%1$d pt в ширину · меньше точек — крупнее интерфейс</string>
+     <string name="phone_points_native">%1$d pt в ширину · при масштабе 3× соответствует разрешению этого экрана</string>
+-    <string name="phone_next_boot">Сохранено. Принудительно остановите iDroid в настройках приложения Android и откройте снова для применения. По умолчанию 390 pt при 3×.</string>
++    <string name="phone_next_boot">Сохранено. Принудительно остановите iDroid в настройках приложения Android и откройте снова для применения. По умолчанию 360 pt при 2×.</string>
+     <string name="phone_quality_auto">Авто · 2× при включённом режиме энергосбережения Android при загрузке, иначе 3×</string>
+ </resources>
+diff --git a/app/res/values-tr/phone_display.xml b/app/res/values-tr/phone_display.xml
+index 80cbf75..a5d4133 100644
+--- a/app/res/values-tr/phone_display.xml
++++ b/app/res/values-tr/phone_display.xml
+@@ -9,6 +9,6 @@
+     <string name="phone_pixel_perfect_detail">Sığdığında iPhone ekranını 1:1 ölçekle siyah çubuklarla ortalar. Daha küçük pencerelere sığması için küçültür.</string>
+     <string name="phone_points">%1$d pt genişlik · daha az nokta arayüzü büyütür</string>
+     <string name="phone_points_native">%1$d pt genişlik · 3× ölçeğinde bu ekranın çözünürlüğüyle eşleşir</string>
+-    <string name="phone_next_boot">Kaydedildi. Uygulamak için iDroid\'i Android uygulama ayarlarından durmaya zorlayıp yeniden açın. Varsayılan 390 pt ve 3×.</string>
++    <string name="phone_next_boot">Kaydedildi. Uygulamak için iDroid\'i Android uygulama ayarlarından durmaya zorlayıp yeniden açın. Varsayılan 360 pt ve 2×.</string>
+     <string name="phone_quality_auto">Otomatik · başlatmada Android Pil Tasarrufu açıksa 2×, değilse 3×</string>
+ </resources>
+diff --git a/app/res/values-vi/phone_display.xml b/app/res/values-vi/phone_display.xml
+index 68f1801..f4d2208 100644
+--- a/app/res/values-vi/phone_display.xml
++++ b/app/res/values-vi/phone_display.xml
+@@ -14,7 +14,7 @@
+     <string name="phone_points_auto_min">Tự động · %1$d pt (%2$s ở %3$d×, chiều rộng nhỏ nhất)</string>
+     <string name="phone_points_auto_fallback">Tự động · %1$d pt (%2$s ở %3$d×)</string>
+     <string name="phone_points_auto_cpu">Tự động · %1$d pt (%2$s ở 2× CPU)</string>
+-    <string name="phone_next_boot">Đã lưu. Buộc dừng iDroid trong cài đặt ứng dụng Android rồi mở lại để áp dụng. Mặc định là 390 pt ở 3×.</string>
++    <string name="phone_next_boot">Đã lưu. Buộc dừng iDroid trong cài đặt ứng dụng Android rồi mở lại để áp dụng. Mặc định là 360 pt ở 2×.</string>
+     <string name="phone_quality_auto">Tự động · 2× khi bật Tiết kiệm pin Android lúc khởi động, ngược lại 3×</string>
+     <string name="settings_dynamic_island">Dynamic Island</string>
+     <string name="settings_dynamic_island_off">Tắt</string>
 diff --git a/app/res/values-vi/settings_help.xml b/app/res/values-vi/settings_help.xml
 index e2a600d..79ef613 100644
 --- a/app/res/values-vi/settings_help.xml
@@ -51,6 +162,32 @@ index 78ce3d3..e14875a 100644
      <string name="settings_performance">Lớp phủ hiệu năng</string>
      <string name="settings_performance_detail">Tốc độ khung hình thực tế, tần số quét màn hình và mục tiêu của hệ thống khách</string>
      <string name="settings_feedback">Báo lỗi</string>
+diff --git a/app/res/values-zh/phone_display.xml b/app/res/values-zh/phone_display.xml
+index 2d8d1d5..4cbc6f7 100644
+--- a/app/res/values-zh/phone_display.xml
++++ b/app/res/values-zh/phone_display.xml
+@@ -9,7 +9,7 @@
+     <string name="phone_pixel_perfect_detail">窗口足够大时，iPhone 画面按 1:1 居中显示，留出黑边。窗口较小时，画面会缩小以适应窗口。</string>
+     <string name="phone_points">宽 %1$d 点 · 点数越少，界面越大</string>
+     <string name="phone_points_native">宽 %1$d 点 · 以 3× 渲染时与当前屏幕的分辨率一致</string>
+-    <string name="phone_next_boot">已保存。在安卓应用设置中强行停止 iDroid，再重新打开即可生效。默认宽度为 390 点，倍率为 3×。</string>
++    <string name="phone_next_boot">已保存。在安卓应用设置中强行停止 iDroid，再重新打开即可生效。默认宽度为 360 点，倍率为 2×。</string>
+     <string name="phone_quality_auto">自动 · 启动时安卓处于省电模式用 2×，否则用 3×</string>
+     <string name="settings_dynamic_island">灵动岛</string>
+     <string name="settings_dynamic_island_off">关闭</string>
+diff --git a/app/res/values/phone_display.xml b/app/res/values/phone_display.xml
+index d26b8f3..9918aaa 100644
+--- a/app/res/values/phone_display.xml
++++ b/app/res/values/phone_display.xml
+@@ -14,7 +14,7 @@
+     <string name="phone_points_auto_min">Auto · %1$d pt (%2$s at %3$d×, smallest width)</string>
+     <string name="phone_points_auto_fallback">Auto · %1$d pt (%2$s at %3$d×)</string>
+     <string name="phone_points_auto_cpu">Auto · %1$d pt (%2$s at 2× CPU)</string>
+-    <string name="phone_next_boot">Saved. Force stop iDroid in Android app settings and reopen it to apply. Default is 390 pt at 3×.</string>
++    <string name="phone_next_boot">Saved. Force stop iDroid in Android app settings and reopen it to apply. Default is 360 pt at 2×.</string>
+     <string name="phone_quality_auto">Auto · 2× with Android Battery Saver at boot, otherwise 3×</string>
+     <string name="settings_dynamic_island">Dynamic Island</string>
+     <string name="settings_dynamic_island_off">Off</string>
 diff --git a/app/res/values/settings_help.xml b/app/res/values/settings_help.xml
 index d91ed52..375c6d1 100644
 --- a/app/res/values/settings_help.xml
@@ -105,7 +242,7 @@ index c16cc5d..f1490f6 100644
      <string name="settings_performance_detail">Delivered frame rate, screen refresh and guest target</string>
      <string name="settings_feedback">Report a problem</string>
 diff --git a/app/src/dev/idroid/panel/Gpu.java b/app/src/dev/idroid/panel/Gpu.java
-index 477eca7..c392b82 100644
+index 477eca7..e071440 100644
 --- a/app/src/dev/idroid/panel/Gpu.java
 +++ b/app/src/dev/idroid/panel/Gpu.java
 @@ -126,10 +126,12 @@ final class Gpu {
@@ -131,7 +268,7 @@ index 477eca7..c392b82 100644
                  cmd.addAll(hostFlags(home));
                  PhoneDisplay drawn = a.probe.cpuRendering() ? lighter : display;
                  // The pictures are the guest's panel (--mode): the app lays the panel out by
-@@ -761,16 +764,19 @@ final class Gpu {
+@@ -761,22 +764,23 @@ final class Gpu {
          int limit = RefreshMode.current(c).hz;
          if (limit > 0 && allowed > limit) allowed = limit;
          if (allowed >= 10) Collections.addAll(o, "--refresh", String.valueOf(Math.round(allowed)));
@@ -153,6 +290,26 @@ index 477eca7..c392b82 100644
          HZ60(R.string.settings_refresh_60, R.string.settings_refresh_60_detail, 60),
          HZ30(R.string.settings_refresh_30, R.string.settings_refresh_30_detail, 30);
  
+         private static final String PREF = "refresh_mode";
+-        /** The earlier "Limit to 60 Hz" switch: still read, so that a person who set it keeps it. */
+-        private static final String LEGACY_CAP_60 = "cap-60hz";
+         final int label;
+         final int detail;
+         /** The limit in Hz; 0 for none. */
+@@ -791,9 +795,11 @@ final class Gpu {
+         static RefreshMode current(Context c) {
+             android.content.SharedPreferences prefs = c.getSharedPreferences("panel", Context.MODE_PRIVATE);
+             String saved = prefs.getString(PREF, null);
+-            if (saved == null) return prefs.getBoolean(LEGACY_CAP_60, false) ? HZ60 : AUTO;
++            // 60 Hz unless chosen otherwise, the rate an iPhone 14 runs at: half the frames of
++            // the 120 Hz Auto cap, so Android's CPU and Adreno stay under the thermal ceiling.
++            if (saved == null) return HZ60;
+             try { return valueOf(saved); }
+-            catch (IllegalArgumentException e) { return AUTO; }
++            catch (IllegalArgumentException e) { return HZ60; }
+         }
+ 
+         void save(Context c) {
 @@ -846,6 +852,11 @@ final class Gpu {
                      && (peak == 0 || m.getRefreshRate() <= peak + 1))
                  allowed = Math.max(allowed, m.getRefreshRate());
@@ -166,9 +323,20 @@ index 477eca7..c392b82 100644
      }
  
 diff --git a/app/src/dev/idroid/panel/Kernel.java b/app/src/dev/idroid/panel/Kernel.java
-index 1028c25..a448ec5 100644
+index 1028c25..d9065a5 100644
 --- a/app/src/dev/idroid/panel/Kernel.java
 +++ b/app/src/dev/idroid/panel/Kernel.java
+@@ -177,8 +177,8 @@ final class Kernel {
+         String macPanelSpec = null;
+         if (device == Device.PHONE) {
+             android.content.SharedPreferences prefs = c.getSharedPreferences(PhoneDisplay.PREFS, Context.MODE_PRIVATE);
+-            int quality = prefs.getInt(PhoneDisplay.SCALE, 3);
+-            int points = prefs.getInt(PhoneDisplay.WIDTH, 390);
++            int quality = prefs.getInt(PhoneDisplay.SCALE, PhoneDisplay.DEFAULT_QUALITY);
++            int points = prefs.getInt(PhoneDisplay.WIDTH, PhoneDisplay.DEFAULT_WIDTH);
+             try {
+                 display = Device.phoneDisplay(c, points, quality).effective(extra);
+                 // Drawn on the CPU, every pixel is the processor's to draw and the link's to
 @@ -294,7 +294,7 @@ final class Kernel {
          int beforeExtra = cmd.size();
          cmd.addAll(extra);
@@ -197,11 +365,38 @@ index db95567..de3c09f 100644
       * only once the GPU's host has started, after apply() ran beside it: `fwprep locale` again
       * for it alone, only where its stamp says otherwise (as fwprep itself decides: a "no" is
       * written only over a "yes" of this), so most boots start no process for it. Like the rest
+diff --git a/app/src/dev/idroid/panel/PhoneDisplay.java b/app/src/dev/idroid/panel/PhoneDisplay.java
+index 83b2c69..45c883f 100644
+--- a/app/src/dev/idroid/panel/PhoneDisplay.java
++++ b/app/src/dev/idroid/panel/PhoneDisplay.java
+@@ -6,6 +6,10 @@ final class PhoneDisplay {
+     static final String PREFS = "phone-display", WIDTH = "points", SCALE = "scale";
+     static final String PIXEL_PERFECT = "pixel-perfect";
+     static final int AUTO = -1;
++    // Every stored choice still wins; these only apply while the person has not chosen one.
++    // 360 pt at 2x is 720 x 1560 (1.1 Mpx), a third of the 3x iPhone 14 default, which keeps
++    // a hot phone from throttling below a steady frame rate.
++    static final int DEFAULT_WIDTH = 360, DEFAULT_QUALITY = 2;
+     // 360 pt at 3x is 1080 pixels wide: on the many 1080 x 2340 (19.5:9) phones, such as the
+     // Galaxy A56, the tall-screen height below makes it exactly the panel's resolution, so iOS
+     // draws no more pixels than the screen has. kernel/identity.cpp accepts the same widths.
 diff --git a/app/src/dev/idroid/panel/SettingsActivity.java b/app/src/dev/idroid/panel/SettingsActivity.java
-index de0a0e1..ffa79f2 100644
+index de0a0e1..0cc7161 100644
 --- a/app/src/dev/idroid/panel/SettingsActivity.java
 +++ b/app/src/dev/idroid/panel/SettingsActivity.java
-@@ -1505,6 +1505,22 @@ public final class SettingsActivity extends Activity {
+@@ -1393,8 +1393,9 @@ public final class SettingsActivity extends Activity {
+         LinearLayout g;
+         if (Device.current(this) == Device.PHONE) {
+             android.content.SharedPreferences prefs = getSharedPreferences(PhoneDisplay.PREFS, MODE_PRIVATE);
+-            PhoneDisplay display = Device.phoneDisplay(this, prefs.getInt(PhoneDisplay.WIDTH, 390),
+-                    prefs.getInt(PhoneDisplay.SCALE, 3));
++            PhoneDisplay display = Device.phoneDisplay(this,
++                    prefs.getInt(PhoneDisplay.WIDTH, PhoneDisplay.DEFAULT_WIDTH),
++                    prefs.getInt(PhoneDisplay.SCALE, PhoneDisplay.DEFAULT_QUALITY));
+             phoneDisplay = display;
+             LinearLayout screen = group(getString(R.string.phone_display));
+             phoneZoomDetail = row(screen, getString(R.string.phone_zoom), pointsLabel(display.requestedWidth, display),
+@@ -1505,6 +1506,22 @@ public final class SettingsActivity extends Activity {
                          R.string.settings_turnip_help, v -> chooseTurnipMode(mode));
              ui.footer(gpu, Device.current(this).words(getString(R.string.display_next_boot)));
          }
@@ -224,7 +419,7 @@ index de0a0e1..ffa79f2 100644
      }
  
      private void controls() {
-@@ -1890,6 +1906,16 @@ public final class SettingsActivity extends Activity {
+@@ -1890,6 +1907,16 @@ public final class SettingsActivity extends Activity {
          });
      }
  
