@@ -1,0 +1,280 @@
+diff --git a/app/res/values-vi/settings_help.xml b/app/res/values-vi/settings_help.xml
+index e2a600d..79ef613 100644
+--- a/app/res/values-vi/settings_help.xml
++++ b/app/res/values-vi/settings_help.xml
+@@ -4,7 +4,8 @@
+     <string name="settings_developer_diagnostics">Chẩn đoán nhà phát triển</string>
+     <string name="settings_help_button">Trợ giúp cho %1$s</string>
+     <string name="settings_mac_resolution_help">Giới hạn độ phân giải kết xuất macOS trên màn hình trong của thiết bị này trong khi vẫn giữ tỉ lệ khung hình. Màn hình ngoài và Desktop trên máy tính không bị ảnh hưởng. Giảm độ phân giải sẽ giảm tải GPU và bộ nhớ trên máy tính bảng màn hình cao hoặc GPU tầm trung. Thay đổi có hiệu lực ở lần khởi động macOS tiếp theo.</string>
+-    <string name="settings_refresh_help">Tự động theo tần số quét mà Android cho phép. Giới hạn 60 Hz hoặc 30 Hz giúp tiết kiệm pin nhưng chuyển động có thể kém mượt hơn. Thay đổi có hiệu lực ở lần khởi động hệ thống khách tiếp theo.</string>
++    <string name="settings_refresh_help">Tự động theo tần số quét mà Android cho phép, tối đa 120 Hz trong bản dựng này: không iPhone hay iPad nào vẽ nhanh hơn, và xin cao hơn sẽ làm khung hình bị lặp và rơi không đều. Giới hạn thấp hơn giúp tiết kiệm pin nhưng chuyển động có thể kém mượt hơn. Thay đổi có hiệu lực ở lần khởi động hệ thống khách tiếp theo.</string>
++    <string name="settings_pacing_help">Nhịp khung hình giữ mỗi khung hình cho đúng một nhịp làm mới màn hình. Pha thích ứng còn đọc hạn chót khung hình của Android (Android 13+) và quay về pha đo thực tế khi không có dữ liệu. Không giới nhịp hiển thị từng khung hình ngay lập tức, có thể làm lặp hoặc rơi khung hình. Thay đổi có hiệu lực ở lần khởi động hệ thống khách tiếp theo.</string>
+     <string name="settings_turnip_help">Cài đặt này chỉ áp dụng khi iDroid dùng trình điều khiển đồ họa Turnip. Nếu thấy chấm đen hoặc hình ảnh bị lỗi, hãy chọn An toàn (Tắt UBWC) và khởi động lại hệ thống khách.</string>
+     <string name="settings_logs_help">Chạm Chia sẻ nhật ký để tạo tệp ZIP trên thiết bị và chọn nơi chia sẻ. Tệp có thể chứa thông tin thiết bị, tên tệp và báo cáo lỗi. Hãy kiểm tra thông tin cá nhân trước khi đăng công khai. Tệp ZIP có thể kèm 64 KiB cuối của nhật ký lần khởi động trước.</string>
+ </resources>
+diff --git a/app/res/values-vi/strings.xml b/app/res/values-vi/strings.xml
+index 78ce3d3..ed9c913 100644
+--- a/app/res/values-vi/strings.xml
++++ b/app/res/values-vi/strings.xml
+@@ -289,7 +289,11 @@
+     <string name="settings_mac_resolution_desktop_override">Bị ghi đè bởi Desktop trên máy tính</string>
+     <string name="settings_refresh">Tần số quét</string>
+     <string name="settings_refresh_auto">Tự động</string>
+-    <string name="settings_refresh_auto_detail">Tự động: vẽ nhanh nhất theo tần số quét của màn hình</string>
++    <string name="settings_refresh_auto_detail">Tự động: vẽ nhanh nhất theo tần số quét của màn hình (tối đa 120 Hz)</string>
++    <string name="settings_refresh_120">120 Hz</string>
++    <string name="settings_refresh_120_detail">120 Hz: nhịp khung hình đều trên màn hình tần số quét cao (khuyến nghị)</string>
++    <string name="settings_refresh_90">90 Hz</string>
++    <string name="settings_refresh_90_detail">90 Hz: nhẹ GPU và pin hơn, vẫn mượt</string>
+     <string name="settings_refresh_60">60 Hz</string>
+     <string name="settings_refresh_60_detail">60 Hz: chuyển động ổn định và tiết kiệm pin hơn</string>
+     <string name="settings_refresh_30">30 Hz (thiết bị yếu)</string>
+@@ -305,6 +309,19 @@
+     <string name="settings_turnip_ubwc_hint">Bật UBWC + Flag Hint</string>
+     <string name="settings_turnip_ubwc">Bật UBWC</string>
+     <string name="settings_turnip_sysmem">Dự phòng Sysmem</string>
++    <string name="settings_tuning">Tinh chỉnh độ mượt</string>
++    <string name="settings_pacing">Nhịp khung hình</string>
++    <string name="settings_pacing_standard">Tiêu chuẩn</string>
++    <string name="settings_pacing_standard_detail">Tiêu chuẩn: pha đo thực tế</string>
++    <string name="settings_pacing_adaptive">Pha thích ứng</string>
++    <string name="settings_pacing_adaptive_detail">Pha thích ứng: theo hạn chót khung hình của Android (thử nghiệm)</string>
++    <string name="settings_pacing_unpaced">Không giới nhịp</string>
++    <string name="settings_pacing_unpaced_detail">Không giới nhịp: hiển thị mọi khung hình ngay khi sẵn sàng</string>
++    <string name="settings_direct_display">Truyền màn hình trực tiếp</string>
++    <string name="settings_direct_display_detail">Gửi từng khung hình đã vẽ thẳng cho iDroid, bỏ qua chặng relay</string>
++    <string name="settings_frame_hints">Gợi ý khung hình Android</string>
++    <string name="settings_frame_hints_detail">Báo thời gian từng khung hình cho Android để kịp tăng CPU và GPU (ADPF)</string>
++    <string name="settings_tuning_footer">Thay đổi có hiệu lực ở lần khởi động iOS tiếp theo. Nếu màn hình vẫn đen sau khi đổi, hãy đặt lại và khởi động lại iDroid.</string>
+     <string name="settings_performance">Lớp phủ hiệu năng</string>
+     <string name="settings_performance_detail">Tốc độ khung hình thực tế, tần số quét màn hình và mục tiêu của hệ thống khách</string>
+     <string name="settings_feedback">Báo lỗi</string>
+diff --git a/app/res/values/settings_help.xml b/app/res/values/settings_help.xml
+index d91ed52..375c6d1 100644
+--- a/app/res/values/settings_help.xml
++++ b/app/res/values/settings_help.xml
+@@ -4,7 +4,8 @@
+     <string name="settings_developer_diagnostics">Developer diagnostics</string>
+     <string name="settings_help_button">Help for %1$s</string>
+     <string name="settings_mac_resolution_help">Caps the macOS render resolution on this device\'s built-in screen while keeping its aspect ratio. External monitors and Desktop on a computer are unaffected. Lowering it reduces GPU and memory load on high-resolution tablets and mid-range GPUs. Changes take effect the next time macOS starts.</string>
+-    <string name="settings_refresh_help">Auto follows the refresh rate Android allows. A 60 Hz or 30 Hz limit can save power but may make motion less smooth. Changes take effect the next time the guest starts.</string>
++    <string name="settings_refresh_help">Auto follows the refresh rate Android allows, capped at 120 Hz in this build: no iPhone or iPad draws faster, and asking for more makes frames repeat and drop unevenly. A lower limit can make motion less smooth but saves power. Changes take effect the next time the guest starts.</string>
++    <string name="settings_pacing_help">Frame pacing keeps each picture for its own screen refresh. Adaptive phase also reads Android\'s frame deadlines (Android 13+) and falls back to the measured phase when they are missing. Unpaced shows each picture at once, which can repeat or drop frames. Changes take effect the next time the guest starts.</string>
+     <string name="settings_turnip_help">This setting only applies when iDroid uses the Turnip graphics driver. If you see black dots or distorted graphics, choose Safe (No UBWC) and restart the guest.</string>
+     <string name="settings_logs_help">Tap Share logs to create a ZIP file on this device and choose where to share it. The file may contain device details, file names and crash reports. Check for personal information before posting it publicly. The ZIP may include the last 64 KiB of the previous boot log.</string>
+ </resources>
+diff --git a/app/res/values/strings.xml b/app/res/values/strings.xml
+index c16cc5d..621af09 100644
+--- a/app/res/values/strings.xml
++++ b/app/res/values/strings.xml
+@@ -289,7 +289,11 @@
+     <string name="settings_mac_resolution_desktop_override">Overridden by Desktop on a computer</string>
+     <string name="settings_refresh">Refresh rate</string>
+     <string name="settings_refresh_auto">Auto</string>
+-    <string name="settings_refresh_auto_detail">Auto: draws as fast as this screen refreshes</string>
++    <string name="settings_refresh_auto_detail">Auto: draws as fast as this screen refreshes (capped at 120 Hz)</string>
++    <string name="settings_refresh_120">120 Hz</string>
++    <string name="settings_refresh_120_detail">120 Hz: even pacing on a high-refresh screen (recommended)</string>
++    <string name="settings_refresh_90">90 Hz</string>
++    <string name="settings_refresh_90_detail">90 Hz: lighter on the GPU and battery, still smooth</string>
+     <string name="settings_refresh_60">60 Hz</string>
+     <string name="settings_refresh_60_detail">60 Hz: steadier motion and less battery use</string>
+     <string name="settings_refresh_30">30 Hz (low-end devices)</string>
+@@ -305,6 +309,19 @@
+     <string name="settings_turnip_ubwc_hint">UBWC On + Flag Hint</string>
+     <string name="settings_turnip_ubwc">UBWC On</string>
+     <string name="settings_turnip_sysmem">Sysmem Fallback</string>
++    <string name="settings_tuning">Smoothness tuning</string>
++    <string name="settings_pacing">Frame pacing</string>
++    <string name="settings_pacing_standard">Standard</string>
++    <string name="settings_pacing_standard_detail">Standard: measured phase</string>
++    <string name="settings_pacing_adaptive">Adaptive phase</string>
++    <string name="settings_pacing_adaptive_detail">Adaptive phase: follows Android frame deadlines (experimental)</string>
++    <string name="settings_pacing_unpaced">Unpaced</string>
++    <string name="settings_pacing_unpaced_detail">Unpaced: shows every picture as soon as it is ready</string>
++    <string name="settings_direct_display">Direct display link</string>
++    <string name="settings_direct_display_detail">Hands each finished frame straight to iDroid, skipping the relay hop</string>
++    <string name="settings_frame_hints">Android frame hints</string>
++    <string name="settings_frame_hints_detail">Reports each frame\'s timing to Android so it can boost CPU and GPU in time (ADPF)</string>
++    <string name="settings_tuning_footer">Changes take effect the next time iOS starts. If the screen stays black after a change, set it back and restart iDroid.</string>
+     <string name="settings_performance">Performance overlay</string>
+     <string name="settings_performance_detail">Delivered frame rate, screen refresh and guest target</string>
+     <string name="settings_feedback">Report a problem</string>
+diff --git a/app/src/dev/idroid/panel/Gpu.java b/app/src/dev/idroid/panel/Gpu.java
+index 477eca7..674a863 100644
+--- a/app/src/dev/idroid/panel/Gpu.java
++++ b/app/src/dev/idroid/panel/Gpu.java
+@@ -234,6 +234,7 @@ final class Gpu {
+                 // host's options (-v, --trace: a line for each command buffer), after
+                 // the driver's, so that they can change them. Production boots omit -v.
+                 List<String> cmd = a.command(libs, host, policy.turnip);
++                cmd.addAll(Tuning.hostArgs(c));
+                 cmd.addAll(hostFlags(home));
+                 PhoneDisplay drawn = a.probe.cpuRendering() ? lighter : display;
+                 // The pictures are the guest's panel (--mode): the app lays the panel out by
+@@ -761,16 +762,19 @@ final class Gpu {
+         int limit = RefreshMode.current(c).hz;
+         if (limit > 0 && allowed > limit) allowed = limit;
+         if (allowed >= 10) Collections.addAll(o, "--refresh", String.valueOf(Math.round(allowed)));
++        o.addAll(Tuning.kernelArgs(c));
+         return o;
+     }
+ 
+     /**
+      * The refresh rate Settings gives iOS from the next boot: as fast as the screen allows, or
+-     * lowered to 60 or 30 Hz (steadier motion and less battery; the least work for a slow
+-     * processor). The one source of the guest's --refresh, with allowedRate.
++     * lowered to 120, 90, 60 or 30 Hz (steadier motion and less battery; the least work for a
++     * slow processor). The one source of the guest's --refresh, with allowedRate.
+      */
+     enum RefreshMode {
+         AUTO(R.string.settings_refresh_auto, R.string.settings_refresh_auto_detail, 0),
++        HZ120(R.string.settings_refresh_120, R.string.settings_refresh_120_detail, 120),
++        HZ90(R.string.settings_refresh_90, R.string.settings_refresh_90_detail, 90),
+         HZ60(R.string.settings_refresh_60, R.string.settings_refresh_60_detail, 60),
+         HZ30(R.string.settings_refresh_30, R.string.settings_refresh_30_detail, 30);
+ 
+@@ -846,6 +850,11 @@ final class Gpu {
+                     && (peak == 0 || m.getRefreshRate() <= peak + 1))
+                 allowed = Math.max(allowed, m.getRefreshRate());
+         if (allowed == 0) allowed = peak == 0 ? active : Math.min(active, peak);
++        // No iPhone or iPad draws above 120 Hz (ProMotion's ceiling), so a faster mode
++        // gains nothing and, where the system paces the panel below the mode asked for
++        // (a 240 Hz Aquos panel with no peak_refresh_rate cap), SurfaceFlinger repeats
++        // and drops frames unevenly. External displays keep their own rate above.
++        if (allowed > 120) allowed = 120;
+         return allowed;
+     }
+ 
+diff --git a/app/src/dev/idroid/panel/SettingsActivity.java b/app/src/dev/idroid/panel/SettingsActivity.java
+index de0a0e1..2eb125f 100644
+--- a/app/src/dev/idroid/panel/SettingsActivity.java
++++ b/app/src/dev/idroid/panel/SettingsActivity.java
+@@ -1505,6 +1505,19 @@ public final class SettingsActivity extends Activity {
+                         R.string.settings_turnip_help, v -> chooseTurnipMode(mode));
+             ui.footer(gpu, Device.current(this).words(getString(R.string.display_next_boot)));
+         }
++        if (current.ios()) {
++            LinearLayout tune = group(getString(R.string.settings_tuning));
++            final Tuning.Pacing pacing = Tuning.Pacing.current(this);
++            ui.row(tune, getString(R.string.settings_pacing), getString(pacing.detail),
++                    R.string.settings_pacing_help, v -> choosePacing(pacing));
++            ui.switchRow(tune, getString(R.string.settings_direct_display),
++                    getString(R.string.settings_direct_display_detail), Tuning.directDisplay(this),
++                    (button, checked) -> Tuning.setDirectDisplay(this, checked));
++            ui.switchRow(tune, getString(R.string.settings_frame_hints),
++                    getString(R.string.settings_frame_hints_detail), Tuning.frameHints(this),
++                    (button, checked) -> Tuning.setFrameHints(this, checked));
++            ui.footer(tune, getString(R.string.settings_tuning_footer));
++        }
+     }
+ 
+     private void controls() {
+@@ -1890,6 +1903,16 @@ public final class SettingsActivity extends Activity {
+         });
+     }
+ 
++    private void choosePacing(Tuning.Pacing current) {
++        Tuning.Pacing[] modes = Tuning.Pacing.values();
++        String[] labels = new String[modes.length];
++        for (int i = 0; i < modes.length; i++) labels[i] = getString(modes[i].label);
++        ui.choose(getString(R.string.settings_pacing), labels, current.ordinal(), which -> {
++            modes[which].save(this);
++            render();
++        });
++    }
++
+     private void chooseDriverMode(Gpu.DriverMode current) {
+         List<Gpu.DriverMode> modes = Gpu.driverModes(this);
+         String[] labels = new String[modes.size()];
+diff --git a/app/src/dev/idroid/panel/Tuning.java b/app/src/dev/idroid/panel/Tuning.java
+new file mode 100644
+index 0000000..411cd2c
+--- /dev/null
++++ b/app/src/dev/idroid/panel/Tuning.java
+@@ -0,0 +1,85 @@
++// SPDX-License-Identifier: GPL-3.0-or-later
++package dev.idroid.panel;
++
++import android.content.Context;
++import android.content.SharedPreferences;
++import java.util.ArrayList;
++import java.util.Collections;
++import java.util.List;
++
++/**
++ * Extra frame-timing choices of the Sharp R7 tuning build. Each one becomes an option of the
++ * binaries the package already carries: frame pacing goes to ikernel, the others to gpu-host.
++ */
++final class Tuning {
++    private static final String PREFS = "panel";
++    private static final String PACING = "frame_pacing";
++    private static final String FRAME_HINTS = "frame_hints";
++    private static final String DIRECT_DISPLAY = "direct_display";
++
++    private Tuning() {}
++
++    enum Pacing {
++        STANDARD(R.string.settings_pacing_standard, R.string.settings_pacing_standard_detail),
++        ADAPTIVE(R.string.settings_pacing_adaptive, R.string.settings_pacing_adaptive_detail),
++        UNPACED(R.string.settings_pacing_unpaced, R.string.settings_pacing_unpaced_detail);
++
++        final int label;
++        final int detail;
++
++        Pacing(int label, int detail) {
++            this.label = label;
++            this.detail = detail;
++        }
++
++        static Pacing current(Context c) {
++            String saved = prefs(c).getString(PACING, null);
++            if (saved == null) return STANDARD;
++            try { return valueOf(saved); }
++            catch (IllegalArgumentException e) { return STANDARD; }
++        }
++
++        void save(Context c) {
++            prefs(c).edit().putString(PACING, name()).apply();
++        }
++    }
++
++    /** Android frame hint sessions (ADPF): on unless turned off. */
++    static boolean frameHints(Context c) {
++        return prefs(c).getBoolean(FRAME_HINTS, true);
++    }
++
++    static void setFrameHints(Context c, boolean on) {
++        prefs(c).edit().putBoolean(FRAME_HINTS, on).apply();
++    }
++
++    /** The panel's pictures go straight to the app instead of through the relay: opt-in. */
++    static boolean directDisplay(Context c) {
++        return prefs(c).getBoolean(DIRECT_DISPLAY, false);
++    }
++
++    static void setDirectDisplay(Context c, boolean on) {
++        prefs(c).edit().putBoolean(DIRECT_DISPLAY, on).apply();
++    }
++
++    private static SharedPreferences prefs(Context c) {
++        return c.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
++    }
++
++    /** Extra ikernel options for a boot drawn with the GPU host. */
++    static List<String> kernelArgs(Context c) {
++        switch (Pacing.current(c)) {
++            case ADAPTIVE: return Collections.singletonList("--adaptive-phase");
++            case UNPACED: return Collections.singletonList("--no-frame-pace");
++            default: return Collections.emptyList();
++        }
++    }
++
++    /** Extra gpu-host options, placed before gpu-host.args so that file can still override them. */
++    static List<String> hostArgs(Context c) {
++        List<String> out = new ArrayList<>();
++        if (directDisplay(c)) Collections.addAll(out, "--env", "IDROID_DISPLAY_DIRECT=1");
++        if (!frameHints(c)) out.add("--no-frame-hint");
++        return out;
++    }
++}
