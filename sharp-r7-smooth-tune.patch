@@ -13,7 +13,7 @@ index e2a600d..79ef613 100644
      <string name="settings_logs_help">Chạm Chia sẻ nhật ký để tạo tệp ZIP trên thiết bị và chọn nơi chia sẻ. Tệp có thể chứa thông tin thiết bị, tên tệp và báo cáo lỗi. Hãy kiểm tra thông tin cá nhân trước khi đăng công khai. Tệp ZIP có thể kèm 64 KiB cuối của nhật ký lần khởi động trước.</string>
  </resources>
 diff --git a/app/res/values-vi/strings.xml b/app/res/values-vi/strings.xml
-index 78ce3d3..ed9c913 100644
+index 78ce3d3..e14875a 100644
 --- a/app/res/values-vi/strings.xml
 +++ b/app/res/values-vi/strings.xml
 @@ -289,7 +289,11 @@
@@ -29,7 +29,7 @@ index 78ce3d3..ed9c913 100644
      <string name="settings_refresh_60">60 Hz</string>
      <string name="settings_refresh_60_detail">60 Hz: chuyển động ổn định và tiết kiệm pin hơn</string>
      <string name="settings_refresh_30">30 Hz (thiết bị yếu)</string>
-@@ -305,6 +309,19 @@
+@@ -305,6 +309,21 @@
      <string name="settings_turnip_ubwc_hint">Bật UBWC + Flag Hint</string>
      <string name="settings_turnip_ubwc">Bật UBWC</string>
      <string name="settings_turnip_sysmem">Dự phòng Sysmem</string>
@@ -45,6 +45,8 @@ index 78ce3d3..ed9c913 100644
 +    <string name="settings_direct_display_detail">Gửi từng khung hình đã vẽ thẳng cho iDroid, bỏ qua chặng relay</string>
 +    <string name="settings_frame_hints">Gợi ý khung hình Android</string>
 +    <string name="settings_frame_hints_detail">Báo thời gian từng khung hình cho Android để kịp tăng CPU và GPU (ADPF)</string>
++    <string name="settings_reduce_transparency">Giảm trong suốt</string>
++    <string name="settings_reduce_transparency_detail">Tắt làm mờ phía sau Dock, thư mục, Trung tâm điều khiển, thông báo và bàn phím để giảm tải GPU</string>
 +    <string name="settings_tuning_footer">Thay đổi có hiệu lực ở lần khởi động iOS tiếp theo. Nếu màn hình vẫn đen sau khi đổi, hãy đặt lại và khởi động lại iDroid.</string>
      <string name="settings_performance">Lớp phủ hiệu năng</string>
      <string name="settings_performance_detail">Tốc độ khung hình thực tế, tần số quét màn hình và mục tiêu của hệ thống khách</string>
@@ -64,7 +66,7 @@ index d91ed52..375c6d1 100644
      <string name="settings_logs_help">Tap Share logs to create a ZIP file on this device and choose where to share it. The file may contain device details, file names and crash reports. Check for personal information before posting it publicly. The ZIP may include the last 64 KiB of the previous boot log.</string>
  </resources>
 diff --git a/app/res/values/strings.xml b/app/res/values/strings.xml
-index c16cc5d..621af09 100644
+index c16cc5d..f1490f6 100644
 --- a/app/res/values/strings.xml
 +++ b/app/res/values/strings.xml
 @@ -289,7 +289,11 @@
@@ -80,7 +82,7 @@ index c16cc5d..621af09 100644
      <string name="settings_refresh_60">60 Hz</string>
      <string name="settings_refresh_60_detail">60 Hz: steadier motion and less battery use</string>
      <string name="settings_refresh_30">30 Hz (low-end devices)</string>
-@@ -305,6 +309,19 @@
+@@ -305,6 +309,21 @@
      <string name="settings_turnip_ubwc_hint">UBWC On + Flag Hint</string>
      <string name="settings_turnip_ubwc">UBWC On</string>
      <string name="settings_turnip_sysmem">Sysmem Fallback</string>
@@ -96,15 +98,32 @@ index c16cc5d..621af09 100644
 +    <string name="settings_direct_display_detail">Hands each finished frame straight to iDroid, skipping the relay hop</string>
 +    <string name="settings_frame_hints">Android frame hints</string>
 +    <string name="settings_frame_hints_detail">Reports each frame\'s timing to Android so it can boost CPU and GPU in time (ADPF)</string>
++    <string name="settings_reduce_transparency">Reduce Transparency</string>
++    <string name="settings_reduce_transparency_detail">Turns off the blur behind the Dock, folders, Control Center, notifications and the keyboard to save GPU work</string>
 +    <string name="settings_tuning_footer">Changes take effect the next time iOS starts. If the screen stays black after a change, set it back and restart iDroid.</string>
      <string name="settings_performance">Performance overlay</string>
      <string name="settings_performance_detail">Delivered frame rate, screen refresh and guest target</string>
      <string name="settings_feedback">Report a problem</string>
 diff --git a/app/src/dev/idroid/panel/Gpu.java b/app/src/dev/idroid/panel/Gpu.java
-index 477eca7..674a863 100644
+index 477eca7..c392b82 100644
 --- a/app/src/dev/idroid/panel/Gpu.java
 +++ b/app/src/dev/idroid/panel/Gpu.java
-@@ -234,6 +234,7 @@ final class Gpu {
+@@ -126,10 +126,12 @@ final class Gpu {
+             this.env = env;
+         }
+ 
++        // Sharp R7 (Adreno 730): Safe leaves the compressed framebuffer off and costs bandwidth
++        // on every blit; the flag hint matches its current firmware. Safe stays one tap away.
+         static TurnipMode current(Context c) {
+-            String saved = c.getSharedPreferences("panel", Context.MODE_PRIVATE).getString(PREF, SAFE.name());
++            String saved = c.getSharedPreferences("panel", Context.MODE_PRIVATE).getString(PREF, UBWC_HINT.name());
+             try { return valueOf(saved); }
+-            catch (IllegalArgumentException e) { return SAFE; }
++            catch (IllegalArgumentException e) { return UBWC_HINT; }
+         }
+ 
+         void save(Context c) {
+@@ -234,6 +236,7 @@ final class Gpu {
                  // host's options (-v, --trace: a line for each command buffer), after
                  // the driver's, so that they can change them. Production boots omit -v.
                  List<String> cmd = a.command(libs, host, policy.turnip);
@@ -112,7 +131,7 @@ index 477eca7..674a863 100644
                  cmd.addAll(hostFlags(home));
                  PhoneDisplay drawn = a.probe.cpuRendering() ? lighter : display;
                  // The pictures are the guest's panel (--mode): the app lays the panel out by
-@@ -761,16 +762,19 @@ final class Gpu {
+@@ -761,16 +764,19 @@ final class Gpu {
          int limit = RefreshMode.current(c).hz;
          if (limit > 0 && allowed > limit) allowed = limit;
          if (allowed >= 10) Collections.addAll(o, "--refresh", String.valueOf(Math.round(allowed)));
@@ -134,7 +153,7 @@ index 477eca7..674a863 100644
          HZ60(R.string.settings_refresh_60, R.string.settings_refresh_60_detail, 60),
          HZ30(R.string.settings_refresh_30, R.string.settings_refresh_30_detail, 30);
  
-@@ -846,6 +850,11 @@ final class Gpu {
+@@ -846,6 +852,11 @@ final class Gpu {
                      && (peak == 0 || m.getRefreshRate() <= peak + 1))
                  allowed = Math.max(allowed, m.getRefreshRate());
          if (allowed == 0) allowed = peak == 0 ? active : Math.min(active, peak);
@@ -146,11 +165,43 @@ index 477eca7..674a863 100644
          return allowed;
      }
  
+diff --git a/app/src/dev/idroid/panel/Kernel.java b/app/src/dev/idroid/panel/Kernel.java
+index 1028c25..a448ec5 100644
+--- a/app/src/dev/idroid/panel/Kernel.java
++++ b/app/src/dev/idroid/panel/Kernel.java
+@@ -294,7 +294,7 @@ final class Kernel {
+         int beforeExtra = cmd.size();
+         cmd.addAll(extra);
+         boolean requestsGpu = BootStats.requestsGpu(cmd);
+-        if (device.ios()) Locales.reduceTransparency(c, root, cpuDisplay);
++        if (device.ios()) Locales.reduceTransparency(c, root, cpuDisplay || Tuning.reduceTransparency(c));
+         if (program.isEmpty()) cmd.add("/sbin/launchd"); else cmd.addAll(program);
+         File ended = new File(home, "ikernel.reboot");
+         ended.delete();  // what an earlier system said as it ended
+diff --git a/app/src/dev/idroid/panel/Locales.java b/app/src/dev/idroid/panel/Locales.java
+index db95567..de3c09f 100644
+--- a/app/src/dev/idroid/panel/Locales.java
++++ b/app/src/dev/idroid/panel/Locales.java
+@@ -83,9 +83,11 @@ final class Locales {
+     }
+ 
+     /**
+-     * iOS's Reduce Transparency where this boot draws on the CPU (`cpu`), undone back on the
+-     * GPU: on the CPU each blur and glass material behind the Dock, folders, Control Center,
+-     * notifications and the keyboard is drawn pixel by pixel. Not Android's setting, and known
++     * iOS's Reduce Transparency where this boot draws on the CPU (`cpu`), or where the Sharp R7
++     * tuning asks for it on the GPU (Tuning.reduceTransparency), undone when neither does: on
++     * the CPU each blur and glass material behind the Dock, folders, Control Center,
++     * notifications and the keyboard is drawn pixel by pixel, and on Turnip they are the
++     * costliest passes of the UI. Not Android's setting, and known
+      * only once the GPU's host has started, after apply() ran beside it: `fwprep locale` again
+      * for it alone, only where its stamp says otherwise (as fwprep itself decides: a "no" is
+      * written only over a "yes" of this), so most boots start no process for it. Like the rest
 diff --git a/app/src/dev/idroid/panel/SettingsActivity.java b/app/src/dev/idroid/panel/SettingsActivity.java
-index de0a0e1..2eb125f 100644
+index de0a0e1..ffa79f2 100644
 --- a/app/src/dev/idroid/panel/SettingsActivity.java
 +++ b/app/src/dev/idroid/panel/SettingsActivity.java
-@@ -1505,6 +1505,19 @@ public final class SettingsActivity extends Activity {
+@@ -1505,6 +1505,22 @@ public final class SettingsActivity extends Activity {
                          R.string.settings_turnip_help, v -> chooseTurnipMode(mode));
              ui.footer(gpu, Device.current(this).words(getString(R.string.display_next_boot)));
          }
@@ -165,12 +216,15 @@ index de0a0e1..2eb125f 100644
 +            ui.switchRow(tune, getString(R.string.settings_frame_hints),
 +                    getString(R.string.settings_frame_hints_detail), Tuning.frameHints(this),
 +                    (button, checked) -> Tuning.setFrameHints(this, checked));
++            ui.switchRow(tune, getString(R.string.settings_reduce_transparency),
++                    getString(R.string.settings_reduce_transparency_detail), Tuning.reduceTransparency(this),
++                    (button, checked) -> Tuning.setReduceTransparency(this, checked));
 +            ui.footer(tune, getString(R.string.settings_tuning_footer));
 +        }
      }
  
      private void controls() {
-@@ -1890,6 +1903,16 @@ public final class SettingsActivity extends Activity {
+@@ -1890,6 +1906,16 @@ public final class SettingsActivity extends Activity {
          });
      }
  
@@ -189,10 +243,10 @@ index de0a0e1..2eb125f 100644
          String[] labels = new String[modes.size()];
 diff --git a/app/src/dev/idroid/panel/Tuning.java b/app/src/dev/idroid/panel/Tuning.java
 new file mode 100644
-index 0000000..411cd2c
+index 0000000..4ef8f3b
 --- /dev/null
 +++ b/app/src/dev/idroid/panel/Tuning.java
-@@ -0,0 +1,85 @@
+@@ -0,0 +1,104 @@
 +// SPDX-License-Identifier: GPL-3.0-or-later
 +package dev.idroid.panel;
 +
@@ -211,6 +265,7 @@ index 0000000..411cd2c
 +    private static final String PACING = "frame_pacing";
 +    private static final String FRAME_HINTS = "frame_hints";
 +    private static final String DIRECT_DISPLAY = "direct_display";
++    private static final String REDUCE_TRANSPARENCY = "reduce_transparency";
 +
 +    private Tuning() {}
 +
@@ -248,13 +303,31 @@ index 0000000..411cd2c
 +        prefs(c).edit().putBoolean(FRAME_HINTS, on).apply();
 +    }
 +
-+    /** The panel's pictures go straight to the app instead of through the relay: opt-in. */
++    /**
++     * The panel's pictures go straight to the app instead of through the relay, one fewer hop
++     * per frame: on unless turned off. The r7.2 crash that had this on was a missing class in
++     * the dex, not the link. While the launching app lives a direct failure retries direct; an
++     * app restart falls back to the relay as upstream.
++     */
 +    static boolean directDisplay(Context c) {
-+        return prefs(c).getBoolean(DIRECT_DISPLAY, false);
++        return prefs(c).getBoolean(DIRECT_DISPLAY, true);
 +    }
 +
 +    static void setDirectDisplay(Context c, boolean on) {
 +        prefs(c).edit().putBoolean(DIRECT_DISPLAY, on).apply();
++    }
++
++    /**
++     * iOS Reduce Transparency, on unless turned off. The blur behind the Dock, folders,
++     * Control Center, notifications and the keyboard is expensive on Turnip at 120 Hz; on the
++     * GPU it is now chosen by the user instead of only following the CPU display.
++     */
++    static boolean reduceTransparency(Context c) {
++        return prefs(c).getBoolean(REDUCE_TRANSPARENCY, true);
++    }
++
++    static void setReduceTransparency(Context c, boolean on) {
++        prefs(c).edit().putBoolean(REDUCE_TRANSPARENCY, on).apply();
 +    }
 +
 +    private static SharedPreferences prefs(Context c) {
