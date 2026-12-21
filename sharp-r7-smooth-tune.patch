@@ -124,7 +124,7 @@ index e2a600d..79ef613 100644
      <string name="settings_logs_help">Chạm Chia sẻ nhật ký để tạo tệp ZIP trên thiết bị và chọn nơi chia sẻ. Tệp có thể chứa thông tin thiết bị, tên tệp và báo cáo lỗi. Hãy kiểm tra thông tin cá nhân trước khi đăng công khai. Tệp ZIP có thể kèm 64 KiB cuối của nhật ký lần khởi động trước.</string>
  </resources>
 diff --git a/app/res/values-vi/strings.xml b/app/res/values-vi/strings.xml
-index 78ce3d3..e14875a 100644
+index 78ce3d3..1818a5b 100644
 --- a/app/res/values-vi/strings.xml
 +++ b/app/res/values-vi/strings.xml
 @@ -289,7 +289,11 @@
@@ -140,7 +140,7 @@ index 78ce3d3..e14875a 100644
      <string name="settings_refresh_60">60 Hz</string>
      <string name="settings_refresh_60_detail">60 Hz: chuyển động ổn định và tiết kiệm pin hơn</string>
      <string name="settings_refresh_30">30 Hz (thiết bị yếu)</string>
-@@ -305,6 +309,21 @@
+@@ -305,6 +309,33 @@
      <string name="settings_turnip_ubwc_hint">Bật UBWC + Flag Hint</string>
      <string name="settings_turnip_ubwc">Bật UBWC</string>
      <string name="settings_turnip_sysmem">Dự phòng Sysmem</string>
@@ -159,6 +159,18 @@ index 78ce3d3..e14875a 100644
 +    <string name="settings_reduce_transparency">Giảm trong suốt</string>
 +    <string name="settings_reduce_transparency_detail">Tắt làm mờ phía sau Dock, thư mục, Trung tâm điều khiển, thông báo và bàn phím để giảm tải GPU</string>
 +    <string name="settings_tuning_footer">Thay đổi có hiệu lực ở lần khởi động iOS tiếp theo. Nếu màn hình vẫn đen sau khi đổi, hãy đặt lại và khởi động lại iDroid.</string>
++    <string name="settings_frame_trace">Ghi dấu thời gian khung hình</string>
++    <string name="settings_frame_trace_detail">Ghi một dòng gpu-host.log cho mỗi khung được trình bày (--trace-frames). Nhật ký lớn nhanh; tắt sau khi đo.</string>
++    <string name="settings_frame_diag">Chẩn đoán khung hình</string>
++    <string name="settings_frame_diag_detail">Tóm tắt các khung gần nhất: iOS đưa khung ra có đều không và gpu-host tốn thời gian ở đâu</string>
++    <string name="settings_frame_diag_hint">Cách đo: bật Ghi dấu thời gian khung hình, khởi động lại iOS, dùng nửa phút rồi mở Chẩn đoán khung hình. Gửi lại bản tóm tắt (hoặc Cài đặt > Chia sẻ nhật ký).</string>
++    <string name="settings_frame_report_empty">Chưa có dấu thời gian khung hình. Bật Ghi dấu thời gian khung hình, khởi động lại iOS, dùng nửa phút rồi mở lại mục này.</string>
++    <string name="settings_frame_report_count">Khung hình: %1$d (vẽ xong %2$d, bị từ chối %3$d, đang chờ %4$d)</string>
++    <string name="settings_frame_report_interval">Cách nhau giữa 2 khung: p50 %1$.1f ms · p90 %2$.1f ms · cao nhất %3$.1f ms\nĐến muộn (&gt; 1,5× trung vị): %4$.1f%%</string>
++    <string name="settings_frame_report_total">gpu-host xử lý 1 khung: p50 %1$.1f ms · p90 %2$.1f ms · cao nhất %3$.1f ms\nVượt ngân sách 12,5 ms: %4$.1f%%</string>
++    <string name="settings_frame_report_stages">Chặng (p50): trước khi trình bày %1$.1f · chờ khung vẽ xong %2$.1f · trả lời iOS %3$.1f ms</string>
++    <string name="settings_frame_report_stages_max">Chặng (cao nhất): %1$.1f · %2$.1f · %3$.1f ms</string>
++    <string name="settings_frame_report_mode">Màn hình Android: %1$.1f Hz (mode %2$d) · các tần số có sẵn: %3$s Hz</string>
      <string name="settings_performance">Lớp phủ hiệu năng</string>
      <string name="settings_performance_detail">Tốc độ khung hình thực tế, tần số quét màn hình và mục tiêu của hệ thống khách</string>
      <string name="settings_feedback">Báo lỗi</string>
@@ -203,7 +215,7 @@ index d91ed52..375c6d1 100644
      <string name="settings_logs_help">Tap Share logs to create a ZIP file on this device and choose where to share it. The file may contain device details, file names and crash reports. Check for personal information before posting it publicly. The ZIP may include the last 64 KiB of the previous boot log.</string>
  </resources>
 diff --git a/app/res/values/strings.xml b/app/res/values/strings.xml
-index c16cc5d..f1490f6 100644
+index c16cc5d..60c9101 100644
 --- a/app/res/values/strings.xml
 +++ b/app/res/values/strings.xml
 @@ -289,7 +289,11 @@
@@ -219,7 +231,7 @@ index c16cc5d..f1490f6 100644
      <string name="settings_refresh_60">60 Hz</string>
      <string name="settings_refresh_60_detail">60 Hz: steadier motion and less battery use</string>
      <string name="settings_refresh_30">30 Hz (low-end devices)</string>
-@@ -305,6 +309,21 @@
+@@ -305,6 +309,33 @@
      <string name="settings_turnip_ubwc_hint">UBWC On + Flag Hint</string>
      <string name="settings_turnip_ubwc">UBWC On</string>
      <string name="settings_turnip_sysmem">Sysmem Fallback</string>
@@ -238,9 +250,186 @@ index c16cc5d..f1490f6 100644
 +    <string name="settings_reduce_transparency">Reduce Transparency</string>
 +    <string name="settings_reduce_transparency_detail">Turns off the blur behind the Dock, folders, Control Center, notifications and the keyboard to save GPU work</string>
 +    <string name="settings_tuning_footer">Changes take effect the next time iOS starts. If the screen stays black after a change, set it back and restart iDroid.</string>
++    <string name="settings_frame_trace">Log frame timestamps</string>
++    <string name="settings_frame_trace_detail">Writes one gpu-host.log line per presented frame (--trace-frames). The log grows quickly; turn it off after measuring.</string>
++    <string name="settings_frame_diag">Frame timing</string>
++    <string name="settings_frame_diag_detail">Summary of the last frames: how evenly iOS hands them over and where gpu-host spends its time</string>
++    <string name="settings_frame_diag_hint">To measure: turn on Log frame timestamps, restart iOS, use it for half a minute, then open Frame timing. Send the summary (or Settings > Share logs) back.</string>
++    <string name="settings_frame_report_empty">No frame timestamps yet. Turn on Log frame timestamps, restart iOS, use it for half a minute, then open this again.</string>
++    <string name="settings_frame_report_count">Frames: %1$d (drawn %2$d, refused %3$d, pending %4$d)</string>
++    <string name="settings_frame_report_interval">Between frames: p50 %1$.1f ms · p90 %2$.1f ms · max %3$.1f ms\nLate (> 1.5x median): %4$.1f%%</string>
++    <string name="settings_frame_report_total">gpu-host per frame: p50 %1$.1f ms · p90 %2$.1f ms · max %3$.1f ms\nOver the 12.5 ms budget: %4$.1f%%</string>
++    <string name="settings_frame_report_stages">Stages (p50): before present %1$.1f · waiting for the picture %2$.1f · reply to iOS %3$.1f ms</string>
++    <string name="settings_frame_report_stages_max">Stages (max): %1$.1f · %2$.1f · %3$.1f ms</string>
++    <string name="settings_frame_report_mode">Android display: %1$.1f Hz (mode %2$d) · modes offered: %3$s Hz</string>
      <string name="settings_performance">Performance overlay</string>
      <string name="settings_performance_detail">Delivered frame rate, screen refresh and guest target</string>
      <string name="settings_feedback">Report a problem</string>
+diff --git a/app/src/dev/idroid/panel/FrameLog.java b/app/src/dev/idroid/panel/FrameLog.java
+new file mode 100644
+index 0000000..6597b83
+--- /dev/null
++++ b/app/src/dev/idroid/panel/FrameLog.java
+@@ -0,0 +1,159 @@
++// SPDX-License-Identifier: GPL-3.0-or-later
++
++package dev.idroid.panel;
++
++import java.io.File;
++import java.io.IOException;
++import java.io.RandomAccessFile;
++import java.nio.charset.StandardCharsets;
++import java.util.Arrays;
++
++/**
++ * Summarises the "frame:" lines gpu-host writes with --trace-frames (gpu/host/frame_trace.hpp)
++ * from the end of its log: how evenly the guest hands its frames over (the gap between one
++ * swap's first stamp and the next's) and how long gpu-host's own part takes, split at the
++ * stages it stamps. Uneven arrivals point at the guest (or the CPU it runs on), a long
++ * gpu-host part points at the present path, and the two are told apart on the phone.
++ */
++final class FrameLog {
++    static final String PREFIX = "gpu-host: frame: ";  // say() prefixes every line with "gpu-host: "
++    private static final int KEPT = 600;                  // most recent swaps summarised
++    private static final long TAIL = 2L << 20;            // bytes read from the end of the log
++    private static final long MAX_GAP_NS = 250_000_000L;  // longer is idle, not a late frame
++    private static final long BUDGET_NS = 12_500_000L;    // 3/4 of a 60 Hz period (frame_hint.hpp)
++
++    private FrameLog() {}
++
++    static final class Stats {
++        int swaps;                  // swap lines with usable stamps
++        int drawn, refused, pending, other;
++        boolean hasTiming;          // at least one gap and one complete swap
++        double intervalP50, intervalP90, intervalMax;     // ms between consecutive swaps
++        double lateShare;                                 // % of those gaps > 1.5x the median
++        double totalP50, totalP90, totalMax;              // ms gpu-host holds one swap
++        double overShare;                                 // % over the 12.5 ms budget
++        double[] stageP50 = new double[3];                // ms: posted-start, notified-posted, end-notified
++        double[] stageP90 = new double[3];
++        double[] stageMax = new double[3];
++    }
++
++    /** Reads the log's tail; a missing or empty log gives an empty Stats. */
++    static Stats analyze(File log) {
++        String tail = "";
++        if (log != null && log.isFile()) {
++            try (RandomAccessFile f = new RandomAccessFile(log, "r")) {
++                long len = f.length(), at = Math.max(0, len - TAIL);
++                byte[] buf = new byte[(int) (len - at)];
++                f.seek(at);
++                f.readFully(buf);
++                String s = new String(buf, StandardCharsets.UTF_8);
++                if (at > 0) {
++                    int nl = s.indexOf('\n');  // the first line was cut by the seek
++                    s = nl < 0 ? "" : s.substring(nl + 1);
++                }
++                tail = s;
++            } catch (IOException | OutOfMemoryError e) {
++                tail = "";
++            }
++        }
++        return parse(tail);
++    }
++
++    static Stats parse(String log) {
++        if (log == null) return new Stats();
++        long[][] ring = new long[KEPT][];
++        int kept = 0, next = 0;
++        Stats st = new Stats();
++        for (String line : log.split("\n")) {
++            if (!line.startsWith(PREFIX)) continue;
++            long[] stamps = stamps(line);
++            if (stamps == null) continue;
++            String state = field(line, "state");
++            if ("drawn".equals(state)) st.drawn++;
++            else if ("refused".equals(state)) st.refused++;
++            else if ("pending".equals(state)) st.pending++;
++            else st.other++;
++            ring[next] = stamps;
++            next = (next + 1) % KEPT;
++            if (kept < KEPT) kept++;
++        }
++        if (kept == 0) return st;
++
++        long[] starts = new long[kept], totals = new long[kept];
++        long[][] stages = {new long[kept], new long[kept], new long[kept]};
++        int ns = 0, nt = 0;
++        int[] nst = new int[3];
++        long prevStart = 0;
++        for (int i = 0; i < kept; i++) {  // oldest first
++            long[] s = ring[(next - kept + i + KEPT) % KEPT];
++            long start = s[0], posted = s[3], notified = s[4], end = s[6];
++            if (start <= 0 || end <= start || end - start > 1_000_000_000L) continue;
++            st.swaps++;
++            if (prevStart > 0 && start > prevStart && start - prevStart <= MAX_GAP_NS)
++                starts[ns++] = start - prevStart;
++            prevStart = start;
++            totals[nt++] = end - start;
++            if (posted > start) stages[0][nst[0]++] = posted - start;
++            if (notified > posted && posted > 0) stages[1][nst[1]++] = notified - posted;
++            if (end > notified && notified > 0) stages[2][nst[2]++] = end - notified;
++        }
++        if (ns > 0) {
++            Arrays.sort(starts, 0, ns);
++            st.intervalP50 = ms(starts, ns, 50);
++            st.intervalP90 = ms(starts, ns, 90);
++            st.intervalMax = ms(starts, ns, 100);
++            int late = 0;
++            for (int i = 0; i < ns; i++) if (starts[i] > starts[(ns - 1) / 2] * 3 / 2) late++;
++            st.lateShare = 100.0 * late / ns;
++            st.hasTiming = true;
++        }
++        if (nt > 0) {
++            Arrays.sort(totals, 0, nt);
++            st.totalP50 = ms(totals, nt, 50);
++            st.totalP90 = ms(totals, nt, 90);
++            st.totalMax = ms(totals, nt, 100);
++            int over = 0;
++            for (int i = 0; i < nt; i++) if (totals[i] > BUDGET_NS) over++;
++            st.overShare = 100.0 * over / nt;
++        }
++        for (int k = 0; k < 3; k++) {
++            int n = nst[k];
++            if (n == 0) continue;
++            Arrays.sort(stages[k], 0, n);
++            st.stageP50[k] = ms(stages[k], n, 50);
++            st.stageP90[k] = ms(stages[k], n, 90);
++            st.stageMax[k] = ms(stages[k], n, 100);
++        }
++        return st;
++    }
++
++    /** The seven stamps of one "frame: op=swap ... ns=a,b,c,d,e,f,g" line, or null. */
++    private static long[] stamps(String line) {
++        if (!"swap".equals(field(line, "op"))) return null;
++        String ns = field(line, "ns");
++        if (ns == null) return null;
++        String[] parts = ns.split(",");
++        if (parts.length != 7) return null;
++        long[] out = new long[7];
++        try {
++            for (int i = 0; i < 7; i++) out[i] = Long.parseLong(parts[i]);
++        } catch (NumberFormatException e) {
++            return null;
++        }
++        return out;
++    }
++
++    private static String field(String line, String name) {
++        int at = line.indexOf(" " + name + "=");
++        if (at < 0) return null;
++        int from = at + name.length() + 2, to = line.indexOf(' ', from);
++        return to < 0 ? line.substring(from) : line.substring(from, to);
++    }
++
++    private static double ms(long[] sorted, int n, int pct) {
++        int idx = (int) Math.ceil(pct / 100.0 * n) - 1;
++        if (idx < 0) idx = 0;
++        if (idx >= n) idx = n - 1;
++        return sorted[idx] / 1e6;
++    }
++}
 diff --git a/app/src/dev/idroid/panel/Gpu.java b/app/src/dev/idroid/panel/Gpu.java
 index 477eca7..e071440 100644
 --- a/app/src/dev/idroid/panel/Gpu.java
@@ -365,6 +554,39 @@ index db95567..de3c09f 100644
       * only once the GPU's host has started, after apply() ran beside it: `fwprep locale` again
       * for it alone, only where its stamp says otherwise (as fwprep itself decides: a "no" is
       * written only over a "yes" of this), so most boots start no process for it. Like the rest
+diff --git a/app/src/dev/idroid/panel/PanelView.java b/app/src/dev/idroid/panel/PanelView.java
+index 70f346f..3a5671c 100644
+--- a/app/src/dev/idroid/panel/PanelView.java
++++ b/app/src/dev/idroid/panel/PanelView.java
+@@ -1501,9 +1501,9 @@ final class PanelView extends SurfaceView implements SurfaceHolder.Callback, Pan
+     }
+ 
+     /**
+-     * iOS draws `hz` times a second at most: this window asks for the mode of the screen that
+-     * refreshes so (the slowest that is fast enough, of those as large as the one it is in),
+-     * and the layer of the GPU's pictures for that rate. What the system gives is its to say.
++     * iOS draws `hz` times a second at most: this window asks for the mode of the screen whose
++     * rate is nearest to it (of those as large as the one it is in), and the layer of the GPU's
++     * pictures for that rate. What the system gives is its to say.
+      * Battery saver caps those requests at 60 Hz while it is on and lets them back to
+      * the guest's own rate when it goes off (saverObserver); the guest's own beat,
+      * set at boot to the capped peak, does not move.
+@@ -1525,10 +1525,11 @@ final class PanelView extends SurfaceView implements SurfaceHolder.Callback, Pan
+             for (Display.Mode m : display.getSupportedModes()) {
+                 if (m.getPhysicalWidth() != now.getPhysicalWidth() || m.getPhysicalHeight() != now.getPhysicalHeight())
+                     continue;
+-                boolean enough = m.getRefreshRate() > hz - 1, bestEnough = best != null && best.getRefreshRate() > hz - 1;
+-                if (best == null || (enough && !bestEnough)
+-                        || (enough == bestEnough && (enough ? m.getRefreshRate() < best.getRefreshRate()
+-                                                            : m.getRefreshRate() > best.getRefreshRate())))
++                // The mode nearest the rate asked for; on a tie the faster one, since the layer
++                // can only be asked for a rate the panel reaches, and 90 wants 120 over 60.
++                if (best == null) { best = m; continue; }
++                float d = Math.abs(m.getRefreshRate() - hz), bestD = Math.abs(best.getRefreshRate() - hz);
++                if (d < bestD - 0.01f || (d <= bestD + 0.01f && m.getRefreshRate() > best.getRefreshRate()))
+                     best = m;
+             }
+             if (best == null) return;
 diff --git a/app/src/dev/idroid/panel/PhoneDisplay.java b/app/src/dev/idroid/panel/PhoneDisplay.java
 index 83b2c69..45c883f 100644
 --- a/app/src/dev/idroid/panel/PhoneDisplay.java
@@ -381,7 +603,7 @@ index 83b2c69..45c883f 100644
      // Galaxy A56, the tall-screen height below makes it exactly the panel's resolution, so iOS
      // draws no more pixels than the screen has. kernel/identity.cpp accepts the same widths.
 diff --git a/app/src/dev/idroid/panel/SettingsActivity.java b/app/src/dev/idroid/panel/SettingsActivity.java
-index de0a0e1..0cc7161 100644
+index de0a0e1..c0c4a16 100644
 --- a/app/src/dev/idroid/panel/SettingsActivity.java
 +++ b/app/src/dev/idroid/panel/SettingsActivity.java
 @@ -1393,8 +1393,9 @@ public final class SettingsActivity extends Activity {
@@ -396,7 +618,7 @@ index de0a0e1..0cc7161 100644
              phoneDisplay = display;
              LinearLayout screen = group(getString(R.string.phone_display));
              phoneZoomDetail = row(screen, getString(R.string.phone_zoom), pointsLabel(display.requestedWidth, display),
-@@ -1505,6 +1506,22 @@ public final class SettingsActivity extends Activity {
+@@ -1505,6 +1506,28 @@ public final class SettingsActivity extends Activity {
                          R.string.settings_turnip_help, v -> chooseTurnipMode(mode));
              ui.footer(gpu, Device.current(this).words(getString(R.string.display_next_boot)));
          }
@@ -414,15 +636,69 @@ index de0a0e1..0cc7161 100644
 +            ui.switchRow(tune, getString(R.string.settings_reduce_transparency),
 +                    getString(R.string.settings_reduce_transparency_detail), Tuning.reduceTransparency(this),
 +                    (button, checked) -> Tuning.setReduceTransparency(this, checked));
-+            ui.footer(tune, getString(R.string.settings_tuning_footer));
++            ui.switchRow(tune, getString(R.string.settings_frame_trace),
++                    getString(R.string.settings_frame_trace_detail), Tuning.frameTrace(this),
++                    (button, checked) -> Tuning.setFrameTrace(this, checked));
++            row(tune, getString(R.string.settings_frame_diag),
++                    getString(R.string.settings_frame_diag_detail), v -> showFrameReport());
++            ui.footer(tune, getString(R.string.settings_tuning_footer) + "\n"
++                    + getString(R.string.settings_frame_diag_hint));
 +        }
      }
  
      private void controls() {
-@@ -1890,6 +1907,16 @@ public final class SettingsActivity extends Activity {
+@@ -1890,6 +1913,64 @@ public final class SettingsActivity extends Activity {
          });
      }
  
++    private void showFrameReport() {
++        final Device device = Device.current(this);
++        new Thread(() -> {
++            final FrameLog.Stats stats = FrameLog.analyze(
++                    new java.io.File(device.home(this), "gpu-host.log"));
++            runOnUiThread(() -> {
++                if (isFinishing() || isDestroyed()) return;
++                Dialogs.builder(this).setTitle(R.string.settings_frame_diag)
++                        .setMessage(frameReport(stats)).setPositiveButton(android.R.string.ok, null).show();
++            });
++        }, "frame-report").start();
++    }
++
++    /** The frame timing summary FrameLog took from gpu-host.log, with the modes the panel offers. */
++    private String frameReport(FrameLog.Stats st) {
++        StringBuilder s = new StringBuilder();
++        if (st.swaps == 0) {
++            s.append(getString(R.string.settings_frame_report_empty));
++        } else {
++            s.append(getString(R.string.settings_frame_report_count, st.swaps, st.drawn, st.refused, st.pending));
++            if (st.hasTiming)
++                s.append("\n\n").append(getString(R.string.settings_frame_report_interval,
++                        st.intervalP50, st.intervalP90, st.intervalMax, st.lateShare));
++            s.append("\n\n").append(getString(R.string.settings_frame_report_total,
++                    st.totalP50, st.totalP90, st.totalMax, st.overShare));
++            s.append("\n\n").append(getString(R.string.settings_frame_report_stages,
++                    st.stageP50[0], st.stageP50[1], st.stageP50[2]));
++            s.append('\n').append(getString(R.string.settings_frame_report_stages_max,
++                    st.stageMax[0], st.stageMax[1], st.stageMax[2]));
++        }
++        DisplayManager dm = getSystemService(DisplayManager.class);
++        Display display = dm != null ? dm.getDisplay(Display.DEFAULT_DISPLAY) : null;
++        Display.Mode mode = display != null ? display.getMode() : null;
++        if (mode != null) {
++            java.util.TreeSet<Integer> rates = new java.util.TreeSet<>();
++            for (Display.Mode m : display.getSupportedModes())
++                rates.add(Math.round(m.getRefreshRate()));
++            StringBuilder list = new StringBuilder();
++            for (int r : rates) {
++                if (list.length() > 0) list.append(", ");
++                list.append(r);
++            }
++            s.append("\n\n").append(getString(R.string.settings_frame_report_mode,
++                    mode.getRefreshRate(), mode.getModeId(), list));
++        }
++        return s.toString();
++    }
++
 +    private void choosePacing(Tuning.Pacing current) {
 +        Tuning.Pacing[] modes = Tuning.Pacing.values();
 +        String[] labels = new String[modes.length];
@@ -438,10 +714,10 @@ index de0a0e1..0cc7161 100644
          String[] labels = new String[modes.size()];
 diff --git a/app/src/dev/idroid/panel/Tuning.java b/app/src/dev/idroid/panel/Tuning.java
 new file mode 100644
-index 0000000..4ef8f3b
+index 0000000..1661909
 --- /dev/null
 +++ b/app/src/dev/idroid/panel/Tuning.java
-@@ -0,0 +1,104 @@
+@@ -0,0 +1,118 @@
 +// SPDX-License-Identifier: GPL-3.0-or-later
 +package dev.idroid.panel;
 +
@@ -461,6 +737,7 @@ index 0000000..4ef8f3b
 +    private static final String FRAME_HINTS = "frame_hints";
 +    private static final String DIRECT_DISPLAY = "direct_display";
 +    private static final String REDUCE_TRANSPARENCY = "reduce_transparency";
++    private static final String FRAME_TRACE = "frame_trace";
 +
 +    private Tuning() {}
 +
@@ -525,6 +802,18 @@ index 0000000..4ef8f3b
 +        prefs(c).edit().putBoolean(REDUCE_TRANSPARENCY, on).apply();
 +    }
 +
++    /**
++     * gpu-host's --trace-frames (gpu/host/frame_trace.hpp): one log line per present, off unless
++     * turned on, since it grows gpu-host.log quickly. FrameLog summarises those lines.
++     */
++    static boolean frameTrace(Context c) {
++        return prefs(c).getBoolean(FRAME_TRACE, false);
++    }
++
++    static void setFrameTrace(Context c, boolean on) {
++        prefs(c).edit().putBoolean(FRAME_TRACE, on).apply();
++    }
++
 +    private static SharedPreferences prefs(Context c) {
 +        return c.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
 +    }
@@ -543,6 +832,7 @@ index 0000000..4ef8f3b
 +        List<String> out = new ArrayList<>();
 +        if (directDisplay(c)) Collections.addAll(out, "--env", "IDROID_DISPLAY_DIRECT=1");
 +        if (!frameHints(c)) out.add("--no-frame-hint");
++        if (frameTrace(c)) out.add("--trace-frames");
 +        return out;
 +    }
 +}
